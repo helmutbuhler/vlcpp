@@ -24,8 +24,9 @@
 #ifndef LIBVLC_CXX_COMMON_H
 #define LIBVLC_CXX_COMMON_H
 
-#ifdef _MSC_VER
-using ssize_t = long int;
+#if defined(_MSC_VER)
+#include <basetsd.h>
+typedef SSIZE_T ssize_t;
 #endif
 
 #include <vlc/vlc.h>
